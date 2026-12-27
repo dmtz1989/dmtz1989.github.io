@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F0718">
+<title>Demetryus Oliveira — Analista de Infraestrutura & Suporte de TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== Paleta (identidade visual) ===== */
+  :root {
+    --base:    #3C0061;   /* roxo profundo — identidade */
+    --bg:      #0F0718;   /* fundo principal */
+    --card:    #1A0B26;   /* fundo de cards */
+    --accent:  #A855F7;   /* destaque primário */
+    --info:    #38BDF8;   /* destaque secundário */
+    --txt:     #F8FAFC;   /* texto principal */
+    --sub:     #CBD5E1;   /* texto secundário */
+    --tag:     #C4B5FD;   /* tags técnicas e datas */
+    --border:  rgba(60, 0, 97, 0.55);
+    --border2: rgba(168, 85, 247, 0.25);
+  }
+
+  /* ===== Reset / base ===== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--txt);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  section { scroll-margin-top: 5rem; }
+  img, svg { display: block; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* ===== Animação de revelação ao rolar ===== */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ===== Botões ===== */
+  .btn { display: inline-block; padding: .8rem 1.6rem; border-radius: .6rem; font-weight: 600; font-size: .95rem; transition: background-color .25s ease, border-color .25s ease, transform .25s ease; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #9333EA; }
+  .btn-outline { border: 1px solid var(--border2); color: var(--txt); background: rgba(26, 11, 38, .6); }
+  .btn-outline:hover { border-color: var(--accent); }
+
+  /* ===== Navbar ===== */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(15, 7, 24, .75);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .brand { font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .12em; color: var(--txt); }
+  .brand span { color: var(--accent); }
+  .nav-links { display: none; gap: 1.75rem; font-size: .9rem; color: var(--sub); }
+  .nav-links a { transition: color .2s ease; }
+  .nav-links a:hover, .nav-links a:focus { color: var(--txt); }
+  .nav-cta { display: none; padding: .45rem 1.1rem; border-radius: .5rem; background: var(--accent); color: #fff; font-weight: 600; font-size: .875rem; transition: background-color .25s ease; }
+  .nav-cta:hover { background: #9333EA; }
+  @media (min-width: 900px) { .nav-links { display: flex; } .nav-cta { display: inline-block; } }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative; padding: 8.5rem 0 2.5rem; overflow: hidden; text-align: center;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(60, 0, 97, .55), transparent 65%),
+      radial-gradient(ellipse 40% 35% at 85% 20%, rgba(168, 85, 247, .12), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 12% 30%, rgba(56, 189, 248, .07), transparent 70%);
+  }
+  .hero .container { position: relative; }
+  /* Foto de perfil */
+  .hero-photo {
+    width: clamp(9.5rem, 24vw, 12rem); aspect-ratio: 1 / 1;
+    margin: 0 auto 1.5rem; padding: 4px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--info) 60%, var(--base));
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, .25), 0 18px 40px -12px rgba(168, 85, 247, .45);
+    position: relative;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .hero-photo:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(168, 85, 247, .45), 0 24px 48px -12px rgba(168, 85, 247, .6); }
+  .hero-photo-inner {
+    width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+    background: var(--card);
+    display: grid; place-items: center;
+    color: var(--tag); font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem; font-weight: 600; letter-spacing: .05em;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .45rem 1rem; border-radius: 999px;
+    border: 1px solid var(--border2); background: rgba(26, 11, 38, .8);
+    font-size: .85rem; color: var(--sub);
+  }
+  .status-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--info); box-shadow: 0 0 8px var(--info); }
+  .hero h1 { margin-top: 1.5rem; font-size: clamp(2rem, 5.5vw, 3.4rem); font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { margin: 1.25rem auto 0; max-width: 42rem; font-size: clamp(1rem, 2.5vw, 1.15rem); color: var(--sub); }
+  .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; }
+
+  /* Métricas */
+  .metrics { margin-top: 2.75rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; text-align: left; }
+  @media (min-width: 900px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+  .metric {
+    padding: 1.25rem; border-radius: .8rem;
+    background: var(--card); border: 1px solid var(--border);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .metric:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
+  .metric-label { font-size: .78rem; color: var(--sub); }
+  .metric-value { margin-top: .35rem; font-family: 'JetBrains Mono', monospace; font-size: 1.55rem; font-weight: 600; color: var(--txt); }
+  .metric-extra { margin-top: .15rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--tag); }
+
+  /* ===== Cabeçalho de seção ===== */
+  .section { padding: 3rem 0; }
+  .section-alt { background: rgba(26, 11, 38, .45); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section-title { display: flex; align-items: center; gap: .75rem; font-size: 1.6rem; font-weight: 700; }
+  .section-title::before { content: "//"; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+  .section-sub { margin-top: .5rem; color: var(--sub); font-size: .95rem; }
+
+  /* ===== Sobre ===== */
+  .about-text {
+    max-width: 100%;
+    margin-top: 1.5rem;
+    color: var(--sub);
+    display: grid;
+    gap: 1rem;
+    text-align: justify;
+  }
+  .about-chips { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .chip {
+    padding: .4rem .8rem; border-radius: 999px; font-size: .76rem;
+    font-family: 'JetBrains Mono', monospace; color: var(--tag);
+    background: var(--card); border: 1px solid var(--border);
+    transition: border-color .25s ease;
+  }
+  .chip:hover { border-color: var(--accent); }
+
+  /* ===== Timeline ===== */
+  .timeline { position: relative; margin-top: 2.25rem; }
+  .tl-item { position: relative; padding-bottom: 1.25rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-card {
+    padding: 1.4rem 1.5rem; border-radius: .8rem;
+    background: var(--card); border: 1px solid var(--border);
+    transition: border-color .25s ease;
+  }
+  .tl-card:hover { border-color: rgba(168, 85, 247, .55); }
+  .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  .tl-role { font-size: 1.05rem; font-weight: 700; }
+  .tl-period { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--tag); }
+  .tl-company { margin-top: .25rem; font-size: .9rem; color: var(--info); }
+  .tl-list { margin-top: .9rem; display: grid; gap: .45rem; }
+  .tl-list li { position: relative; padding-left: 1.1rem; font-size: .9rem; color: var(--sub); }
+  .tl-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  /* ===== Stack ===== */
+  .stack-grid { margin-top: 2rem; display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 640px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .stack-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stack-card {
+    padding: 1.5rem; border-radius: .8rem;
+    background: var(--card); border: 1px solid var(--border);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .stack-card:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
+  .stack-icon { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: .5rem; background: rgba(60, 0, 97, .35); color: var(--accent); }
+  .stack-card h3 { margin-top: .9rem; font-size: 1.05rem; font-weight: 700; }
+  .stack-tags { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .tag {
+    padding: .3rem .65rem; border-radius: .45rem;
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--tag);
+    background: rgba(60, 0, 97, .28); border: 1px solid rgba(168, 85, 247, .18);
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--txt); }
+
+  /* ===== Certificações ===== */
+  .cert-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  @media (min-width: 900px) { .cert-grid { grid-template-columns: repeat(4, 1fr); } }
+  .cert-card {
+    padding: 1.4rem 1rem; border-radius: .8rem; text-align: center;
+    background: var(--card); border: 1px solid var(--border);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .cert-card:hover { border-color: rgba(56, 189, 248, .55); transform: translateY(-3px); }
+  .cert-badge {
+    width: 2.5rem; height: 2.5rem; margin: 0 auto; border-radius: 50%;
+    display: grid; place-items: center; font-size: 1rem;
+    background: rgba(60, 0, 97, .4); color: var(--info); border: 1px solid rgba(56, 189, 248, .35);
+  }
+  .cert-card h3 { margin-top: .9rem; font-size: .95rem; font-weight: 700; }
+  .cert-card p { margin-top: .3rem; font-size: .8rem; color: var(--sub); }
+  .cert-card .mono { color: var(--tag); font-size: .7rem; }
+  .extra-certs { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+
+  /* ===== Projetos ===== */
+  .projects-grid { margin-top: 2rem; display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 768px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+  .project-card {
+    padding: 1.75rem; border-radius: .8rem;
+    background: var(--card); border: 1px solid var(--border);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .project-card:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
+  .project-kicker { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--info); }
+  .project-card h3 { margin-top: .6rem; font-size: 1.15rem; font-weight: 700; }
+  .project-card > p { margin-top: .75rem; font-size: .9rem; color: var(--sub); }
+  .project-link { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--info); transition: color .2s ease; }
+  .project-link:hover { color: var(--accent); }
+
+  /* ===== Contato / Rodapé ===== */
+  .footer {
+    padding: 4rem 0 2.5rem; text-align: center;
+    background: linear-gradient(180deg, rgba(60, 0, 97, .22), var(--bg));
+    border-top: 1px solid var(--border);
+  }
+  .footer h2 { font-size: 1.8rem; font-weight: 800; }
+  .footer-sub { margin: .75rem auto 0; max-width: 34rem; color: var(--sub); font-size: .95rem; }
+  .contact-cards { margin-top: 2rem; display: grid; grid-template-columns: 1fr; gap: .9rem; text-align: left; }
+  @media (min-width: 768px) { .contact-cards { grid-template-columns: repeat(2, 1fr); } }
+  .contact-card {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem; border-radius: .8rem;
+    background: var(--card); border: 1px solid var(--border);
+    transition: border-color .25s ease;
+  }
+  .contact-card:hover { border-color: rgba(168, 85, 247, .55); }
+  .contact-icon { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: grid; place-items: center; border-radius: .5rem; background: rgba(60, 0, 97, .35); color: var(--accent); }
+  .contact-label { font-size: .72rem; color: var(--sub); text-transform: uppercase; letter-spacing: .06em; }
+  .contact-value { font-family: 'JetBrains Mono', monospace; font-size: .9rem; color: var(--txt); word-break: break-all; }
+  .contact-actions { margin-left: auto; display: flex; gap: .45rem; flex-shrink: 0; }
+  .copy-btn {
+    padding: .4rem .8rem; border-radius: .45rem; font-size: .75rem; font-weight: 600;
+    background: rgba(60, 0, 97, .4); border: 1px solid var(--border2); color: var(--tag);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .copy-btn:hover { background: var(--accent); color: #fff; }
+  .footer-links { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .footer-bottom { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: .8rem; color: var(--sub); }
+  .footer-bottom .mono { color: var(--tag); }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="#top" class="brand">DEMETRYUS<span>.OLIVEIRA</span></a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#stack">Stack</a>
+      <a href="#certificacoes">Certificações</a>
+      <a href="#projetos">Projetos</a>
+    </nav>
+    <a href="#contato" class="nav-cta">Contato</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="top" class="hero">
+  <div class="container">
+    <div class="hero-photo reveal">
+      <div class="hero-photo-inner">
+        <img src="demetryus.jpg" alt="Foto de Demetryus Oliveira" width="192" height="192" loading="eager" onerror="this.style.display='none'; this.parentElement.textContent='DR';">
+      </div>
+    </div>
+    <span class="status-badge reveal"><span class="status-dot" aria-hidden="true"></span> Disponível para oportunidades</span>
+    <h1 class="reveal">Analista de Infraestrutura<br>& Suporte de <em>T.I.</em></h1>
+    <p class="hero-sub reveal">Monitoramento de ambientes, Microsoft 365, Active Directory, Cloud AWS/Azure e automação com PowerShell.</p>
+    <div class="hero-actions reveal">
+      <a href="#experiencia" class="btn btn-primary">Ver Experiência</a>
+      <a href="https://github.com/dmtz1989" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/demetryus-oliveira/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+    </div>
+
+    <div class="metrics reveal" role="list" aria-label="Métricas de impacto">
+      <div class="metric" role="listitem">
+        <p class="metric-label">Atendimento corporativo B2B</p>
+        <p class="metric-value">70–100</p>
+        <p class="metric-extra">requisições/dia</p>
+      </div>
+      <div class="metric" role="listitem">
+        <p class="metric-label">SLA mantido</p>
+        <p class="metric-value">&gt;95%</p>
+        <p class="metric-extra">serviço em conformidade</p>
+      </div>
+      <div class="metric" role="listitem">
+        <p class="metric-label">Certificações oficiais</p>
+        <p class="metric-value">4</p>
+        <p class="metric-extra">ITIL 4 · MS-900 · AZ-900 · AWS CP</p>
+      </div>
+      <div class="metric" role="listitem">
+        <p class="metric-label">Foco em monitoramento</p>
+        <p class="metric-value" style="font-size:1.05rem; line-height:1.4;">Zabbix · Grafana<br>DX NetOps</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section id="sobre" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Sobre Mim</h2>
+    <div class="about-text reveal">
+      <p>Recifense, morador de Jaboatão dos Guararapes, pai de menina e speedrunner nas horas vagas. Desde jovem trabalho com suporte técnico residencial e para pequenas empresas. Atuei com refrigeração e migrei para TI em 2019.</p>
+      <p>Tenho experiência comprovada em suporte técnico B2B, infraestrutura, monitoramento de ambientes (Linux e Windows Server) e manutenção de ativos e redes. Atuo também com gerenciamento de identidade e acessos — Active Directory (incluindo aplicação de GPO), Microsoft Entra ID e Microsoft 365 — e automações via PowerShell e Bash. Possuo experiência com ITSM (ServiceNow e CA Service Desk Manager), ITIL 4, monitoramento com Zabbix, Grafana e DX NetOps, redes TCP/IP e rotinas de backup. Atualmente curso o sexto período de Licenciatura em Ciência da Computação na UFRPE, unindo conhecimento técnico às práticas de ensino da computação para, no futuro, transmitir aprendizado e desenvolver novos profissionais.</p>
+    </div>
+    <div class="about-chips reveal">
+      <span class="chip">🎓 UFRPE — Licenciatura em Ciência da Computação (Cursando)</span>
+      <span class="chip">☁️ Bootcamp AWS Re/Start — Generation Brasil (10/2024 – 01/2025)</span>
+      <span class="chip">🇬🇧 Inglês intermediário — Leitura Técnica</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIÊNCIA ================= -->
+<section id="experiencia" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal">Experiência Profissional</h2>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-head">
+            <h3 class="tl-role">Estagiário — Monitoramento de Infraestrutura</h3>
+            <span class="tl-period">04/2025 – 09/2026</span>
+          </div>
+          <p class="tl-company">Vectra Consultoria e Serviços · Recife – PE</p>
+          <ul class="tl-list">
+            <li>Monitorei servidores Linux (RHEL/Rocky Linux), Windows Server e ativos de rede com Zabbix, Grafana e DX NetOps.</li>
+            <li>Triagem e análise inicial de alertas e eventos de infraestrutura.</li>
+            <li>Registro, classificação e acompanhamento de incidentes e requisições no CA Service Desk Manager, seguindo processos ITSM e SLAs.</li>
+            <li>Configuração e integração de ativos de rede às plataformas de monitoramento e dashboards.</li>
+            <li>Execução de playbooks para tratamento de eventos e encaminhamento conforme procedimentos operacionais.</li>
+            <li>Atualização de documentação técnica e procedimentos operacionais.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-head">
+            <h3 class="tl-role">Analista de Service Desk — Infraestrutura</h3>
+            <span class="tl-period">12/2021 – 11/2023</span>
+          </div>
+          <p class="tl-company">Avanade · Recife – PE</p>
+          <ul class="tl-list">
+            <li>Suporte técnico corporativo B2B com 70–100 requisições/dia, mantendo SLA superior a 95%.</li>
+            <li>Registro, classificação, priorização e acompanhamento de incidentes e solicitações no ServiceNow.</li>
+            <li>Troubleshooting de N1, diagnóstico de problemas e escalonamento para equipes N2/N3.</li>
+            <li>Administração de Microsoft 365, Active Directory e Microsoft Entra ID: acessos, senhas, MFA, GPO e caixas de correio compartilhadas.</li>
+            <li>Suporte a Outlook, Exchange, Entra ID, Teams, SharePoint e OneDrive.</li>
+            <li>Desenvolvimento e execução de scripts PowerShell para automação de atividades recorrentes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-head">
+            <h3 class="tl-role">Estagiário</h3>
+            <span class="tl-period">03/2021 – 11/2021</span>
+          </div>
+          <p class="tl-company">Avanade · Recife – PE</p>
+          <ul class="tl-list">
+            <li>Apoio ao atendimento técnico a usuários corporativos em Microsoft 365 e Azure.</li>
+            <li>Registro e acompanhamento de chamados no ServiceNow, seguindo procedimentos técnicos.</li>
+            <li>Auxílio no diagnóstico e na resolução de problemas técnicos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-head">
+            <h3 class="tl-role">Estagiário — Infraestrutura e Redes</h3>
+            <span class="tl-period">09/2019 – 03/2020</span>
+          </div>
+          <p class="tl-company">Secretaria de Educação do Estado de Pernambuco · Recife – PE</p>
+          <ul class="tl-list">
+            <li>Monitoramento da conectividade de links de Internet e redes locais de unidades escolares.</li>
+            <li>Atendimento a chamados de infraestrutura e redes, com troubleshooting para usuários locais e remotos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-head">
+            <h3 class="tl-role">Técnico de Suporte e Infraestrutura — Freelancer</h3>
+            <span class="tl-period">01/2018 – Atual</span>
+          </div>
+          <p class="tl-company">Autônomo · Jaboatão dos Guararapes – PE</p>
+          <ul class="tl-list">
+            <li>Suporte técnico presencial e remoto a usuários residenciais e pequenas empresas.</li>
+            <li>Manutenção preventiva e corretiva de computadores, notebooks, impressoras e periféricos.</li>
+            <li>Montagem, instalação, configuração e atualização de computadores, sistemas Windows e Linux e softwares.</li>
+            <li>Configuração de roteadores, redes locais, cabeamento e Wi-Fi, com troubleshooting de conectividade.</li>
+            <li>Implementação de rotinas de backup e apoio à recuperação de dados.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section id="stack" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Competências Técnicas</h2>
+    <p class="section-sub reveal">Stack agrupada por categoria — sem barras de progresso, apenas o que é real.</p>
+
+    <div class="stack-grid">
+      <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">📊</div>
+        <h3>Monitoramento & Automação</h3>
+        <div class="stack-tags">
+          <span class="tag">Zabbix</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">DX NetOps</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">Bash</span>
+          <span class="tag">Linux · RHEL · Rocky · Ubuntu</span>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">🪟</div>
+        <h3>Microsoft & Identidades</h3>
+        <div class="stack-tags">
+          <span class="tag">Windows 10/11</span>
+          <span class="tag">Windows Server</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">GPO</span>
+          <span class="tag">Microsoft Entra ID</span>
+          <span class="tag">Microsoft 365</span>
+          <span class="tag">MFA</span>
+          <span class="tag">Exchange · Teams · SharePoint · OneDrive</span>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">🎫</div>
+        <h3>ITSM & Service Desk</h3>
+        <div class="stack-tags">
+          <span class="tag">ServiceNow</span>
+          <span class="tag">CA Service Desk Manager</span>
+          <span class="tag">ITIL 4</span>
+          <span class="tag">Gestão de incidentes</span>
+          <span class="tag">SLA</span>
+          <span class="tag">Escalonamento N2/N3</span>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">🛡️</div>
+        <h3>Redes, Cloud & Segurança</h3>
+        <div class="stack-tags">
+          <span class="tag">TCP/IP</span>
+          <span class="tag">DNS · DHCP</span>
+          <span class="tag">LAN/WAN</span>
+          <span class="tag">Wi-Fi</span>
+          <span class="tag">VLAN · VPN</span>
+          <span class="tag">Azure</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Backup & recuperação</span>
+          <span class="tag">Antivírus/Firewall</span>
+          <span class="tag">LGPD (noções)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICAÇÕES ================= -->
+<section id="certificacoes" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal">Certificações & Formação</h2>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-badge" aria-hidden="true">✔</div>
+        <h3>ITIL 4 Foundation</h3>
+        <p>PeopleCert · <span class="mono">05/2022</span></p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge" aria-hidden="true">✔</div>
+        <h3>Microsoft 365 Fundamentals</h3>
+        <p>MS-900 · <span class="mono">05/2023</span></p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge" aria-hidden="true">✔</div>
+        <h3>Azure Fundamentals</h3>
+        <p>AZ-900 · <span class="mono">07/2023</span></p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge" aria-hidden="true">✔</div>
+        <h3>AWS Certified Cloud Practitioner</h3>
+        <p>AWS · <span class="mono">03/2025</span></p>
+      </div>
+    </div>
+    <div class="extra-certs reveal">
+      <span class="chip">Red Hat System Administrator I e II — Red Hat Academy</span>
+      <span class="chip">Getting Started with Linux Fundamentals — Red Hat Academy</span>
+      <span class="chip">CCNA: Introdução às Redes — Cisco Networking Academy</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJETOS ================= -->
+<section id="projetos" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Projetos & Voluntariado</h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <p class="project-kicker">PROJETO · BACKEND</p>
+        <h3>Projeto MS School (Java / Spring Boot)</h3>
+        <p>API de backend desenvolvida em grupo durante o Bootcamp AWS Re/Start (Generation Brasil).</p>
+        <a class="project-link" href="https://github.com/grupo09genjava/projetoJavaGen" target="_blank" rel="noopener">
+          Ver repositório no GitHub <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="project-card reveal">
+        <p class="project-kicker">VOLUNTARIADO · 01/2024 – ATUAL</p>
+        <h3>ONG Somos Todos Muribeca</h3>
+        <p>Voluntário de TI: apoio à infraestrutura de TI do Centro de Tecnologia e digitalização de cadastros internos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= CONTATO / RODAPÉ ================= -->
+<footer id="contato" class="footer">
+  <div class="container">
+    <h2 class="reveal">Vamos conversar?</h2>
+    <p class="footer-sub reveal">Recrutadores e clientes: disponível para oportunidades em infraestrutura, suporte, monitoramento e cloud.</p>
+
+    <div class="contact-cards reveal">
+      <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true">📞</div>
+        <div>
+          <p class="contact-label">Telefone / WhatsApp</p>
+          <p class="contact-value">(81) 99278-8861</p>
+        </div>
+        <div class="contact-actions">
+          <a class="copy-btn" href="https://wa.me/5581992788861" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">WhatsApp</a>
+          <a class="copy-btn" href="tel:+5581992788861" aria-label="Ligar">Ligar</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true">✉️</div>
+        <div>
+          <p class="contact-label">E-mail</p>
+          <p class="contact-value">demetryus.oliveira@gmail.com</p>
+        </div>
+        <div class="contact-actions">
+          <button class="copy-btn" type="button" data-copy="demetryus.oliveira@gmail.com">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links reveal">
+      <a href="https://www.linkedin.com/in/demetryus-oliveira/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+      <a href="https://github.com/dmtz1989" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      <a href="demetryus_oliveira_curriculo.pdf" class="btn btn-primary" id="downloadCv" download>Baixar Currículo (PDF)</a>
+    </div>
+
+    <p class="footer-bottom reveal">© <span id="year">2026</span> Demetryus R. da Silva Oliveira · <span class="mono">Jaboatão dos Guararapes – PE</span></p>
+  </div>
+</footer>
+
+<script>
+  // Ano atual no rodapé
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Revelação suave ao rolar
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Copiar e-mail com 1 clique (feedback no próprio botão)
+  document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Copiado ✓';
+      } catch {
+        btn.textContent = 'Erro';
+      }
+      setTimeout(() => { btn.textContent = original; }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
+```[cite: 6]
