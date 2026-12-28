@@ -28,7 +28,7 @@
 
   /* ===== Reset / base ===== */
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; font-size: 15px; }
+  html { scroll-behavior: smooth; font-size: 15px; overflow-x: hidden; }
   body {
     margin: 0;
     background: var(--bg);
@@ -36,6 +36,7 @@
     font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   section { scroll-margin-top: 5rem; }
   img, svg { display: block; }
@@ -78,7 +79,7 @@
   .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
   .brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: .08em; color: var(--txt); }
   .brand span { color: var(--accent); }
-  .nav-links { display: none; gap: 1.75rem; font-size: .88rem; color: var(--sub); }
+  .nav-links { display: none; gap: 1.5rem; font-size: .86rem; color: var(--sub); }
   .nav-links a { transition: color .2s ease; }
   .nav-links a:hover, .nav-links a:focus { color: var(--txt); }
   .nav-cta { display: none; padding: .42rem 1.05rem; border-radius: .5rem; background: var(--btn); color: var(--txt); border: 1px solid rgba(168, 85, 247, 0.35); font-weight: 600; font-size: .85rem; transition: background-color .25s ease, border-color .25s ease; }
@@ -87,7 +88,7 @@
 
   /* ===== Hero ===== */
   .hero {
-    position: relative; padding: 8.5rem 0 2.5rem; overflow: hidden; text-align: center;
+    position: relative; padding: 8rem 0 2.5rem; overflow: hidden; text-align: center;
   }
   .hero::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -122,23 +123,34 @@
     font-size: .8rem; color: var(--sub);
   }
   .status-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--info); box-shadow: 0 0 8px var(--info); }
-  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.6rem, 6.5vw, 4.4rem); letter-spacing: .035em; line-height: 1.02; }
+  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.5rem, 6.5vw, 4.4rem); letter-spacing: .035em; line-height: 1.02; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero-sub { margin: 1.15rem auto 0; max-width: 42rem; font-size: clamp(.95rem, 2.2vw, 1.08rem); color: var(--sub); }
-  .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; }
+  .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 
-  /* Métricas */
-  .metrics { margin-top: 2.75rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; text-align: left; }
-  @media (min-width: 900px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+  /* Métricas (corrigido para mobile) */
+  .metrics {
+    margin-top: 2.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .85rem;
+    text-align: left;
+  }
+  @media (min-width: 520px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .metrics { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
   .metric {
-    padding: 1.1rem; border-radius: .8rem;
-    background: var(--card); border: 1px solid var(--border);
+    min-width: 0;
+    padding: 1.1rem;
+    border-radius: .8rem;
+    background: var(--card);
+    border: 1px solid var(--border);
     transition: border-color .25s ease, transform .25s ease;
   }
   .metric:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
   .metric-label { font-size: .74rem; color: var(--sub); }
   .metric-value { margin-top: .25rem; font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .04em; line-height: 1.1; color: var(--txt); }
-  .metric-extra { margin-top: .15rem; font-family: 'JetBrains Mono', monospace; font-size: .64rem; color: var(--tag); white-space: nowrap; }
+  .metric-extra { margin-top: .15rem; font-family: 'JetBrains Mono', monospace; font-size: .64rem; color: var(--tag); }
+  @media (min-width: 900px) { .metric-extra { white-space: nowrap; } }
 
   /* ===== Cabeçalho de seção ===== */
   .section { padding: 3rem 0; }
@@ -189,6 +201,7 @@
   @media (min-width: 640px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .stack-grid { grid-template-columns: repeat(4, 1fr); } }
   .stack-card {
+    min-width: 0;
     padding: 1.25rem; border-radius: .8rem;
     background: var(--card); border: 1px solid var(--border);
     transition: border-color .25s ease, transform .25s ease;
@@ -209,6 +222,7 @@
   .cert-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   @media (min-width: 900px) { .cert-grid { grid-template-columns: repeat(4, 1fr); } }
   .cert-card {
+    min-width: 0;
     padding: 1.2rem .85rem; border-radius: .8rem; text-align: center;
     background: var(--card); border: 1px solid var(--border);
     transition: border-color .25s ease, transform .25s ease;
@@ -224,10 +238,17 @@
   .cert-card .mono { color: var(--tag); font-size: .68rem; }
   .extra-certs { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .55rem; }
 
-  /* ===== Projetos ===== */
-  .projects-grid { margin-top: 2rem; display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
-  @media (min-width: 768px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+  /* ===== Projetos (grid escalável para novos cards) ===== */
+  .projects-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.15rem;
+  }
   .project-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     padding: 1.4rem; border-radius: .8rem;
     background: var(--card); border: 1px solid var(--border);
     transition: border-color .25s ease, transform .25s ease;
@@ -235,9 +256,24 @@
   .project-card:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
   .project-kicker { font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--info); }
   .project-card h3 { margin-top: .5rem; font-size: 1.4rem; letter-spacing: .04em; }
-  .project-card > p { margin-top: .6rem; font-size: .85rem; color: var(--sub); }
-  .project-link { margin-top: 1rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 600; color: var(--info); transition: color .2s ease; }
+  .project-card > p { margin-top: .6rem; font-size: .85rem; color: var(--sub); flex: 1; }
+  .project-link { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 600; color: var(--info); transition: color .2s ease; }
   .project-link:hover { color: var(--accent); }
+
+  /* ===== Voluntariado (seção separada em destaque) ===== */
+  .volunteer-card {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: .8rem;
+    background: linear-gradient(135deg, rgba(60, 0, 97, .35), var(--card));
+    border: 1px solid var(--border2);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .volunteer-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .volunteer-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  .volunteer-card h3 { margin-top: .35rem; font-size: 1.55rem; letter-spacing: .04em; }
+  .volunteer-role { font-size: .88rem; color: var(--info); margin-top: .2rem; }
+  .volunteer-desc { margin-top: .85rem; font-size: .9rem; color: var(--sub); }
 
   /* ===== Contato / Rodapé ===== */
   .footer {
@@ -250,18 +286,22 @@
   .contact-cards { margin-top: 2rem; display: grid; grid-template-columns: 1fr; gap: .9rem; text-align: left; }
   @media (min-width: 768px) { .contact-cards { grid-template-columns: repeat(2, 1fr); } }
   .contact-card {
-    display: flex; align-items: center; gap: .9rem;
-    padding: .95rem 1.1rem; border-radius: .8rem;
+    min-width: 0;
+    display: flex; align-items: center; gap: .75rem;
+    padding: .9rem .95rem; border-radius: .8rem;
     background: var(--card); border: 1px solid var(--border);
     transition: border-color .25s ease;
   }
+  @media (min-width: 768px) { .contact-card { padding: .95rem 1.1rem; gap: .9rem; } }
   .contact-card:hover { border-color: rgba(168, 85, 247, .55); }
-  .contact-icon { width: 2.15rem; height: 2.15rem; flex-shrink: 0; display: grid; place-items: center; border-radius: .5rem; background: rgba(60, 0, 97, .35); color: var(--accent); }
+  .contact-icon { width: 2.1rem; height: 2.1rem; flex-shrink: 0; display: grid; place-items: center; border-radius: .5rem; background: rgba(60, 0, 97, .35); color: var(--accent); }
+  .contact-info { min-width: 0; flex: 1; }
   .contact-label { font-size: .68rem; color: var(--sub); text-transform: uppercase; letter-spacing: .06em; }
-  .contact-value { font-family: 'JetBrains Mono', monospace; font-size: .82rem; color: var(--txt); word-break: break-all; }
+  .contact-value { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--txt); }
+  @media (min-width: 768px) { .contact-value { font-size: .82rem; } }
   .contact-actions { margin-left: auto; display: flex; gap: .4rem; flex-shrink: 0; }
   .copy-btn {
-    padding: .35rem .7rem; border-radius: .45rem; font-size: .72rem; font-weight: 600;
+    padding: .35rem .65rem; border-radius: .45rem; font-size: .72rem; font-weight: 600;
     background: rgba(60, 0, 97, .4); border: 1px solid var(--border2); color: var(--tag);
     transition: background-color .2s ease, color .2s ease;
   }
@@ -283,6 +323,7 @@
       <a href="#stack">Stack</a>
       <a href="#certificacoes">Certificações</a>
       <a href="#projetos">Projetos</a>
+      <a href="#voluntariado">Voluntariado</a>
     </nav>
     <a href="#contato" class="nav-cta">Contato</a>
   </div>
@@ -446,6 +487,7 @@
 
     <div class="stack-grid">
       <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">📊</div>
         <h3>Monitoramento & Automação</h3>
         <div class="stack-tags">
           <span class="tag">Zabbix</span>
@@ -453,11 +495,12 @@
           <span class="tag">DX NetOps</span>
           <span class="tag">PowerShell</span>
           <span class="tag">Bash</span>
-          <span class="tag">Linux</span>
+          <span class="tag">Linux · RHEL · Rocky · Ubuntu</span>
         </div>
       </div>
 
       <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">🪟</div>
         <h3>Microsoft & Identidades</h3>
         <div class="stack-tags">
           <span class="tag">Windows 10/11</span>
@@ -466,10 +509,13 @@
           <span class="tag">GPO</span>
           <span class="tag">Microsoft Entra ID</span>
           <span class="tag">Microsoft 365</span>
+          <span class="tag">MFA</span>
+          <span class="tag">Exchange · Teams · SharePoint · OneDrive</span>
         </div>
       </div>
 
       <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">🎫</div>
         <h3>ITSM & Service Desk</h3>
         <div class="stack-tags">
           <span class="tag">ServiceNow</span>
@@ -482,6 +528,7 @@
       </div>
 
       <div class="stack-card reveal">
+        <div class="stack-icon" aria-hidden="true">🛡️</div>
         <h3>Redes, Cloud & Segurança</h3>
         <div class="stack-tags">
           <span class="tag">TCP/IP</span>
@@ -489,11 +536,11 @@
           <span class="tag">LAN/WAN</span>
           <span class="tag">Wi-Fi</span>
           <span class="tag">VLAN · VPN</span>
-          <span class="tag">Microsoft Azure</span>
+          <span class="tag">Azure</span>
           <span class="tag">AWS</span>
           <span class="tag">Backup & recuperação</span>
           <span class="tag">Antivírus/Firewall</span>
-          <span class="tag">LGPD</span>
+          <span class="tag">LGPD (noções)</span>
         </div>
       </div>
     </div>
@@ -537,21 +584,49 @@
 <!-- ================= PROJETOS ================= -->
 <section id="projetos" class="section">
   <div class="container">
-    <h2 class="section-title reveal">Projetos & Voluntariado</h2>
+    <h2 class="section-title reveal">Projetos</h2>
+    <p class="section-sub reveal">Soluções técnicas, repositórios e laboratórios práticos.</p>
     <div class="projects-grid">
+
       <div class="project-card reveal">
-        <p class="project-kicker">PROJETO · BACKEND</p>
-        <h3>Projeto MS School (Java / Spring Boot)</h3>
+        <p class="project-kicker">BACKEND · JAVA / SPRING BOOT</p>
+        <h3>Projeto MS School</h3>
         <p>API de backend desenvolvida em grupo durante o Bootcamp AWS Re/Start (Generation Brasil).</p>
         <a class="project-link" href="https://github.com/grupo09genjava/projetoJavaGen" target="_blank" rel="noopener">
           Ver repositório no GitHub <span aria-hidden="true">→</span>
         </a>
       </div>
+
+      <!--
+      ADICIONE NOVOS PROJETOS AQUI copiando o bloco acima:
       <div class="project-card reveal">
-        <p class="project-kicker">VOLUNTARIADO · 01/2024 – ATUAL</p>
-        <h3>ONG Somos Todos Muribeca</h3>
-        <p>Voluntário de TI: apoio à infraestrutura de TI do Centro de Tecnologia e digitalização de cadastros internos.</p>
+        <p class="project-kicker">CATEGORIA · TECNOLOGIA</p>
+        <h3>Nome do Projeto</h3>
+        <p>Descrição curta do problema e do que foi construído.</p>
+        <a class="project-link" href="https://github.com/dmtz1989/seu-repo" target="_blank" rel="noopener">
+          Ver repositório no GitHub <span aria-hidden="true">→</span>
+        </a>
       </div>
+      -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOLUNTARIADO ================= -->
+<section id="voluntariado" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal">Voluntariado</h2>
+    <div class="volunteer-card reveal">
+      <div class="volunteer-head">
+        <div>
+          <p class="project-kicker">IMPACTO SOCIAL</p>
+          <h3>ONG Somos Todos Muribeca</h3>
+        </div>
+        <span class="tl-period">01/2024 – Atual</span>
+      </div>
+      <p class="volunteer-role">Voluntário de TI · Centro de Tecnologia</p>
+      <p class="volunteer-desc">Apoio à infraestrutura de TI do Centro de Tecnologia da ONG e digitalização de cadastros internos, contribuindo para a organização operacional e inclusão digital da comunidade.</p>
     </div>
   </div>
 </section>
@@ -566,7 +641,7 @@
     <div class="contact-cards reveal">
       <div class="contact-card">
         <div class="contact-icon" aria-hidden="true">📞</div>
-        <div>
+        <div class="contact-info">
           <p class="contact-label">Telefone / WhatsApp</p>
           <p class="contact-value">(81) 99278-8861</p>
         </div>
@@ -576,7 +651,7 @@
       </div>
       <div class="contact-card">
         <div class="contact-icon" aria-hidden="true">✉️</div>
-        <div>
+        <div class="contact-info">
           <p class="contact-label">E-mail</p>
           <p class="contact-value">demetryus.oliveira@gmail.com</p>
         </div>
