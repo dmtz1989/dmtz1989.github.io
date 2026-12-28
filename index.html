@@ -13,6 +13,8 @@
   /* ===== Paleta (identidade visual) ===== */
   :root {
     --base:    #3C0061;   /* roxo profundo — identidade */
+    --btn:     #5B189A;   /* botão de destaque mais escuro */
+    --btn-hov: #7E22CE;   /* hover do botão */
     --bg:      #0F0718;   /* fundo principal */
     --card:    #1A0B26;   /* fundo de cards */
     --accent:  #A855F7;   /* destaque primário */
@@ -55,8 +57,8 @@
 
   /* ===== Botões ===== */
   .btn { display: inline-block; padding: .75rem 1.45rem; border-radius: .6rem; font-weight: 600; font-size: .9rem; transition: background-color .25s ease, border-color .25s ease, transform .25s ease; }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #9333EA; }
+  .btn-primary { background: var(--btn); color: var(--txt); border: 1px solid rgba(168, 85, 247, 0.35); }
+  .btn-primary:hover { background: var(--btn-hov); border-color: var(--accent); }
   .btn-outline { border: 1px solid var(--border2); color: var(--txt); background: rgba(26, 11, 38, .6); }
   .btn-outline:hover { border-color: var(--accent); }
 
@@ -73,8 +75,8 @@
   .nav-links { display: none; gap: 1.75rem; font-size: .88rem; color: var(--sub); }
   .nav-links a { transition: color .2s ease; }
   .nav-links a:hover, .nav-links a:focus { color: var(--txt); }
-  .nav-cta { display: none; padding: .42rem 1.05rem; border-radius: .5rem; background: var(--accent); color: #fff; font-weight: 600; font-size: .85rem; transition: background-color .25s ease; }
-  .nav-cta:hover { background: #9333EA; }
+  .nav-cta { display: none; padding: .42rem 1.05rem; border-radius: .5rem; background: var(--btn); color: var(--txt); border: 1px solid rgba(168, 85, 247, 0.35); font-weight: 600; font-size: .85rem; transition: background-color .25s ease, border-color .25s ease; }
+  .nav-cta:hover { background: var(--btn-hov); border-color: var(--accent); }
   @media (min-width: 900px) { .nav-links { display: flex; } .nav-cta { display: inline-block; } }
 
   /* ===== Hero ===== */
@@ -130,7 +132,7 @@
   .metric:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
   .metric-label { font-size: .74rem; color: var(--sub); }
   .metric-value { margin-top: .35rem; font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 600; color: var(--txt); }
-  .metric-extra { margin-top: .15rem; font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--tag); }
+  .metric-extra { margin-top: .15rem; font-family: 'JetBrains Mono', monospace; font-size: .64rem; color: var(--tag); white-space: nowrap; }
 
   /* ===== Cabeçalho de seção ===== */
   .section { padding: 3rem 0; }
@@ -257,7 +259,7 @@
     background: rgba(60, 0, 97, .4); border: 1px solid var(--border2); color: var(--tag);
     transition: background-color .2s ease, color .2s ease;
   }
-  .copy-btn:hover { background: var(--accent); color: #fff; }
+  .copy-btn:hover { background: var(--btn); color: #fff; }
   .footer-links { margin-top: 1.8rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; }
   .footer-bottom { margin-top: 2.25rem; padding-top: 1.35rem; border-top: 1px solid var(--border); font-size: .76rem; color: var(--sub); }
   .footer-bottom .mono { color: var(--tag); }
@@ -570,7 +572,6 @@
         </div>
         <div class="contact-actions">
           <a class="copy-btn" href="https://wa.me/5581992788861" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">WhatsApp</a>
-          <a class="copy-btn" href="tel:+5581992788861" aria-label="Ligar">Ligar</a>
         </div>
       </div>
       <div class="contact-card">
@@ -623,4 +624,3 @@
 </script>
 </body>
 </html>
-```[cite: 6]
