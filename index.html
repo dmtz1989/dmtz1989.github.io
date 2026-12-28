@@ -8,7 +8,7 @@
 <title>Demetryus Oliveira — Analista de Infraestrutura & Suporte de TI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* ===== Paleta (identidade visual) ===== */
   :root {
@@ -39,7 +39,13 @@
   }
   section { scroll-margin-top: 5rem; }
   img, svg { display: block; }
-  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  h1, h2, h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    letter-spacing: .04em;
+    line-height: 1.08;
+    margin: 0;
+  }
   p { margin: 0; }
   ul { margin: 0; padding: 0; list-style: none; }
   a { color: inherit; text-decoration: none; }
@@ -70,7 +76,7 @@
     border-bottom: 1px solid var(--border);
   }
   .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
-  .brand { font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .12em; color: var(--txt); font-size: .95rem; }
+  .brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: .08em; color: var(--txt); }
   .brand span { color: var(--accent); }
   .nav-links { display: none; gap: 1.75rem; font-size: .88rem; color: var(--sub); }
   .nav-links a { transition: color .2s ease; }
@@ -105,8 +111,8 @@
     width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
     background: var(--card);
     display: grid; place-items: center;
-    color: var(--tag); font-family: 'JetBrains Mono', monospace;
-    font-size: 1.5rem; font-weight: 600; letter-spacing: .05em;
+    color: var(--tag); font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; letter-spacing: .06em;
   }
   .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
   .status-badge {
@@ -116,7 +122,7 @@
     font-size: .8rem; color: var(--sub);
   }
   .status-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--info); box-shadow: 0 0 8px var(--info); }
-  .hero h1 { margin-top: 1.5rem; font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 800; }
+  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.6rem, 6.5vw, 4.4rem); letter-spacing: .035em; line-height: 1.02; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero-sub { margin: 1.15rem auto 0; max-width: 42rem; font-size: clamp(.95rem, 2.2vw, 1.08rem); color: var(--sub); }
   .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; }
@@ -131,20 +137,20 @@
   }
   .metric:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
   .metric-label { font-size: .74rem; color: var(--sub); }
-  .metric-value { margin-top: .35rem; font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 600; color: var(--txt); }
+  .metric-value { margin-top: .25rem; font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .04em; line-height: 1.1; color: var(--txt); }
   .metric-extra { margin-top: .15rem; font-family: 'JetBrains Mono', monospace; font-size: .64rem; color: var(--tag); white-space: nowrap; }
 
   /* ===== Cabeçalho de seção ===== */
   .section { padding: 3rem 0; }
   .section-alt { background: rgba(26, 11, 38, .45); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .section-title { display: flex; align-items: center; gap: .75rem; font-size: 1.48rem; font-weight: 700; }
-  .section-title::before { content: "//"; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
-  .section-sub { margin-top: .5rem; color: var(--sub); font-size: .9rem; }
+  .section-title { display: flex; align-items: center; gap: .6rem; font-size: 2.1rem; letter-spacing: .045em; }
+  .section-title::before { content: "//"; font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; color: var(--accent); }
+  .section-sub { margin-top: .45rem; color: var(--sub); font-size: .9rem; }
 
   /* ===== Sobre ===== */
   .about-text {
     max-width: 100%;
-    margin-top: 1.5rem;
+    margin-top: 1.4rem;
     color: var(--sub);
     display: grid;
     gap: 1rem;
@@ -171,9 +177,9 @@
   }
   .tl-card:hover { border-color: rgba(168, 85, 247, .55); }
   .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
-  .tl-role { font-size: .98rem; font-weight: 700; }
+  .tl-role { font-size: 1.35rem; letter-spacing: .04em; }
   .tl-period { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--tag); }
-  .tl-company { margin-top: .25rem; font-size: .85rem; color: var(--info); }
+  .tl-company { margin-top: .2rem; font-size: .85rem; color: var(--info); }
   .tl-list { margin-top: .8rem; display: grid; gap: .4rem; }
   .tl-list li { position: relative; padding-left: 1.1rem; font-size: .85rem; color: var(--sub); }
   .tl-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
@@ -189,8 +195,8 @@
   }
   .stack-card:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
   .stack-icon { width: 2.15rem; height: 2.15rem; display: grid; place-items: center; border-radius: .5rem; background: rgba(60, 0, 97, .35); color: var(--accent); }
-  .stack-card h3 { margin-top: .85rem; font-size: .98rem; font-weight: 700; }
-  .stack-tags { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .stack-card h3 { margin-top: .85rem; font-size: 1.3rem; letter-spacing: .04em; }
+  .stack-tags { margin-top: .85rem; display: flex; flex-wrap: wrap; gap: .4rem; }
   .tag {
     padding: .25rem .55rem; border-radius: .45rem;
     font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--tag);
@@ -213,7 +219,7 @@
     display: grid; place-items: center; font-size: .95rem;
     background: rgba(60, 0, 97, .4); color: var(--info); border: 1px solid rgba(56, 189, 248, .35);
   }
-  .cert-card h3 { margin-top: .8rem; font-size: .88rem; font-weight: 700; }
+  .cert-card h3 { margin-top: .8rem; font-size: 1.25rem; letter-spacing: .04em; }
   .cert-card p { margin-top: .25rem; font-size: .75rem; color: var(--sub); }
   .cert-card .mono { color: var(--tag); font-size: .68rem; }
   .extra-certs { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .55rem; }
@@ -228,8 +234,8 @@
   }
   .project-card:hover { border-color: rgba(168, 85, 247, .55); transform: translateY(-3px); }
   .project-kicker { font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--info); }
-  .project-card h3 { margin-top: .55rem; font-size: 1.05rem; font-weight: 700; }
-  .project-card > p { margin-top: .65rem; font-size: .85rem; color: var(--sub); }
+  .project-card h3 { margin-top: .5rem; font-size: 1.4rem; letter-spacing: .04em; }
+  .project-card > p { margin-top: .6rem; font-size: .85rem; color: var(--sub); }
   .project-link { margin-top: 1rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 600; color: var(--info); transition: color .2s ease; }
   .project-link:hover { color: var(--accent); }
 
@@ -239,7 +245,7 @@
     background: linear-gradient(180deg, rgba(60, 0, 97, .22), var(--bg));
     border-top: 1px solid var(--border);
   }
-  .footer h2 { font-size: 1.65rem; font-weight: 800; }
+  .footer h2 { font-size: 2.35rem; letter-spacing: .045em; }
   .footer-sub { margin: .65rem auto 0; max-width: 34rem; color: var(--sub); font-size: .9rem; }
   .contact-cards { margin-top: 2rem; display: grid; grid-template-columns: 1fr; gap: .9rem; text-align: left; }
   @media (min-width: 768px) { .contact-cards { grid-template-columns: repeat(2, 1fr); } }
@@ -318,7 +324,7 @@
       </div>
       <div class="metric" role="listitem">
         <p class="metric-label">Foco em monitoramento</p>
-        <p class="metric-value" style="font-size:.98rem; line-height:1.4;">Zabbix · Grafana<br>DX NetOps</p>
+        <p class="metric-value" style="font-size:1.45rem; line-height:1.15;">Zabbix · Grafana<br>DX NetOps</p>
       </div>
     </div>
   </div>
@@ -461,6 +467,7 @@
           <span class="tag">Microsoft Entra ID</span>
           <span class="tag">Microsoft 365</span>
           <span class="tag">MFA</span>
+          <span class="tag">Exchange · Teams · SharePoint · OneDrive</span>
         </div>
       </div>
 
@@ -488,7 +495,7 @@
           <span class="tag">AWS</span>
           <span class="tag">Backup & recuperação</span>
           <span class="tag">Antivírus/Firewall</span>
-          <span class="tag">LGPD</span>
+          <span class="tag">LGPD (noções)</span>
         </div>
       </div>
     </div>
